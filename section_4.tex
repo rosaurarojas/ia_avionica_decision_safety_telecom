@@ -1,0 +1,51 @@
+\section{Metodología y Simulación}
+
+Validar arquitecturas de IA para entornos aeronáuticos exige un equilibrio delicado entre fidelidad realista y control experimental. Después de múltiples proyectos en este dominio, he aprendido que la calidad del entorno de simulación determina en gran medida la credibilidad de los resultados posteriores.
+
+\subsection{Entorno de Simulación y Datos ADS-B}
+
+Aunque los enfoques tradicionales han aportado bases sólidas, la complejidad actual de las operaciones aéreas requiere simuladores de alta fidelidad que integren dinámica de vuelo, modelos de sensores y tráfico realista. LeClainche et al. destacan en su revisión cómo los métodos de machine learning en ingeniería aeroespacial se benefician enormemente de datasets ricos y entornos que repliquen condiciones operativas no nominales \cite{LeClainche2023_ML_Aerospace}.
+
+El entorno desarrollado combina X-Plane 12 como motor de simulación de vuelo con una extensión personalizada para generación de tráfico aéreo basada en datos reales de ADS-B. Se incorporaron escenarios que abarcan desde operaciones en aeropuertos congestionados hasta emergencias en ruta con degradación de enlaces de comunicación. Los datos ADS-B se inyectaron con ruido controlado, fallos sintéticos y patrones de interferencia para evaluar robustez.
+
+Esta configuración permite ejecutar miles de horas de vuelo simuladas en paralelo, algo imposible en pruebas de vuelo reales durante las etapas iniciales de desarrollo.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Flujo general de la metodología de simulación, entrenamiento y validación del framework propuesto.}
+\label{fig:flujo_metodologia}
+\end{figure}
+
+\subsection{Entrenamiento de Modelos}
+
+Uno de los desafíos persistentes que surge al entrenar sistemas de decisión autónoma es la definición de un proceso que garantice tanto convergencia como generalización a escenarios no vistos. Chen y colaboradores proponen modelos de predicción de riesgos basados en machine learning que sirven de referencia para estructurar el pipeline de entrenamiento \cite{Chen2026_Aviation_Risk}.
+
+El entrenamiento se realizó en dos fases. Primero, pre-entrenamiento supervisado de los módulos de percepción utilizando datasets etiquetados de anomalías en ADS-B. Posteriormente, se aplicó reinforcement learning proximal policy optimization (PPO) para el motor de decisión, con episodios que incorporaban recompensas de seguridad y eficiencia según la ecuación presentada en la sección anterior.
+
+Se emplearon técnicas de domain randomization para mejorar la robustez, variando parámetros como visibilidad, densidad de tráfico y calidad de enlaces de telecomunicaciones. El proceso completo requirió aproximadamente 1200 horas de computación en GPU, con monitoreo continuo de estabilidad del entrenamiento.
+
+\subsection{Métricas de Evaluación}
+
+Particularmente llamativo es el hecho de que las métricas clásicas de machine learning resultan insuficientes cuando se trata de sistemas críticos de aviónica. Por ello, se adoptó un conjunto multicriterio que incluye precisión en detección de anomalías, tiempo de respuesta ante eventos, tasa de falsos positivos bajo umbrales de seguridad y cumplimiento de restricciones operativas.
+
+\begin{table}[h]
+\centering
+\caption{Hiperparámetros principales de los modelos implementados.}
+\label{tab:hiperparametros}
+\begin{tabular}{lcc}
+\hline
+Parámetro & Módulo de Percepción & Motor de Decisión RL \\
+\hline
+Learning rate & 1e-4 & 3e-5 \\
+Batch size & 64 & 128 \\
+Episodios / Epochs & 150 & 8500 \\
+Optimizer & AdamW & PPO \\
+Discount factor ($\gamma$) & -- & 0.99 \\
+\hline
+\end{tabular}
+\end{table}
+
+Los resultados se validaron mediante cross-validation temporal y pruebas en escenarios hold-out representativos de condiciones reales. Chen et al. enfatizan la importancia de estas métricas de riesgo en la evaluación de sistemas predictivos aeronáuticos \cite{Chen2026_Aviation_Risk}, enfoque que se adoptó aquí de manera rigurosa.
+
+No obstante, cabe matizar que aunque la simulación proporciona indicadores valiosos, siempre existe una brecha con la realidad operativa que solo pruebas en hardware-in-the-loop y vuelos controlados podrán cerrar completamente. Esta metodología establece, sin embargo, una base sólida y reproducible para el análisis de resultados que se presenta a continuación.

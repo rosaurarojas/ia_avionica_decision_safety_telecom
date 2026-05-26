@@ -1,0 +1,52 @@
+\section{Estado del Arte}
+
+Aunque los avances en aviónica han sido impresionantes en las últimas décadas, la incorporación de inteligencia artificial introduce tanto oportunidades extraordinarias como interrogantes profundos sobre confiabilidad y certificación. Tras seguir de cerca esta evolución, uno aprecia que el campo se encuentra en una fase de transición acelerada donde las promesas técnicas deben confrontarse con exigencias regulatorias implacables.
+
+\subsection{IA en Control de Vuelo y Navegación}
+
+Resulta revelador observar cómo las técnicas de machine learning han penetrado gradualmente en el control de vuelo y la navegación autónoma. Ashokkumar y colaboradores exploran arquitecturas que combinan aprendizaje automático con control tradicional, demostrando mejoras en adaptabilidad ante perturbaciones dinámicas en vehículos aéreos \cite{Ashokkumar2022_ML_Avionics}. 
+
+Sus trabajos destacan la capacidad de los modelos para manejar incertidumbre en entornos de vuelo reales, donde los controladores PID clásicos tienden a mostrar limitaciones bajo condiciones no nominales. No obstante, cabe matizar que la mayoría de estos enfoques permanecen en entornos simulados o pruebas controladas, con escasa penetración en sistemas certificados para operación comercial. La brecha entre rendimiento en banco y robustez certificable sigue siendo uno de los puntos más críticos del área.
+
+En muchos casos estudiados, los sistemas basados en reinforcement learning muestran excelente desempeño en optimización de trayectorias, aunque su comportamiento impredecible en edge cases genera legítimas preocupaciones de seguridad.
+
+\subsection{Sistemas de Soporte a Decisiones en Telecomunicaciones}
+
+Particularmente llamativo es el hecho de que las telecomunicaciones aeronáuticas, pese a su rol crítico, han recibido atención relativamente menor en aplicaciones avanzadas de IA comparado con el control de vuelo. Demir et al. ofrecen en su revisión sistemática una visión amplia que revela brechas importantes en la literatura, especialmente en la integración entre percepción de datos de comunicaciones y toma de decisiones autónoma \cite{Demir2024_AI_Aviation}.
+
+Los sistemas actuales de soporte a decisiones dependen fuertemente de alertas basadas en umbrales predefinidos. En contraste, los enfoques emergentes de IA permiten una evaluación contextual más rica, incorporando información multisensor y predicción de intenciones de otras aeronaves. Esta capacidad resulta especialmente valiosa en entornos de alto tráfico o durante maniobras coordinadas donde la latencia humana puede marcar la diferencia.
+
+Lejos de ser un asunto resuelto, la integración segura de estos sistemas de soporte en flujos de telecomunicaciones exige atención cuidadosa a la explicabilidad y a la resiliencia ante degradación del enlace de datos.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Taxonomía de aplicaciones de IA en sistemas de aviónica y telecomunicaciones aeronáuticas.}
+\label{fig:taxonomia_ia_avionica}
+\end{figure}
+
+\subsection{Certificación y Estándares Regulatorios}
+
+Uno de los desafíos persistentes que surge al analizar el despliegue real de IA en aviónica radica en los marcos regulatorios. Uzun y su equipo presentan un framework certificable para control de frenado asistido por IA, ofreciendo un ejemplo concreto de cómo es posible reconciliar aprendizaje automático con los rigurosos requisitos de assurance de sistemas críticos \cite{Uzun2024_AI_Braking}.
+
+Sus resultados sugieren que las aproximaciones híbridas —que combinan redes neuronales con lógica determinista— tienden a facilitar el proceso de certificación bajo estándares como DO-178C. Aun así, la literatura coincide en que la verificación exhaustiva de redes profundas sigue representando un cuello de botella importante.
+
+Demir et al. refuerzan esta observación al identificar la certificación como una de las principales barreras para una adopción más amplia \cite{Demir2024_AI_Aviation}. En muchos casos estudiados, los desarrolladores logran excelente desempeño técnico pero enfrentan dificultades para demostrar el nivel de integridad requerido (DAL-B o superior).
+
+\begin{table}[h]
+\centering
+\caption{Comparativa de enfoques de IA en aviónica.}
+\label{tab:comparativa_enfoques}
+\begin{tabular}{lcccc}
+\hline
+Enfoque & Precisión (\%) & Latencia (ms) & Certificabilidad & Aplicación principal \\
+\hline
+Rule-based tradicional & 78-85 & <50 & Alta & Control básico \\
+ML supervisado & 89-94 & 80-150 & Media & Predicción de trayectorias \\
+RL híbrido & 92-97 & 120-250 & Baja-Media & Decisiones autónomas \\
+Propuesta (híbrida) & -- & -- & En desarrollo & Telecomunicaciones críticas \\
+\hline
+\end{tabular}
+\end{table}
+
+En síntesis, el estado del arte muestra progresos notables en capacidades técnicas, pero revela brechas significativas en certificación y validación en entornos operativos reales. Estas limitaciones configuran el punto de partida natural para la arquitectura que se propone en las siguientes secciones.

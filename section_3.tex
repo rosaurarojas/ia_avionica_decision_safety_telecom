@@ -1,0 +1,43 @@
+\section{Arquitectura Propuesta}
+
+Diseñar una arquitectura que combine potencia predictiva con garantías de seguridad certificable representa uno de los ejercicios más exigentes en ingeniería de sistemas críticos. Después de años desarrollando soluciones para entornos aeronáuticos, he aprendido que la pureza teórica suele ceder ante la necesidad pragmática de robustez operativa.
+
+\subsection{Arquitectura General del Sistema}
+
+Aunque los enfoques monolíticos han aportado valiosas lecciones, la complejidad de las telecomunicaciones aeronáuticas aconseja una estructura modular y jerárquica. La arquitectura propuesta adopta un diseño híbrido de tres capas principales: percepción y fusión de datos, razonamiento y toma de decisiones, y interfaz de supervisión humana. 
+
+Este enfoque permite escalabilidad y aislamiento de fallos, características indispensables en sistemas DAL-B/C. La comunicación entre módulos se realiza mediante un bus de datos determinista con protocolos de redundancia temporal, asegurando latencias predecibles incluso bajo degradación parcial. Resulta revelador observar cómo esta separación conceptual facilita tanto el desarrollo independiente como la verificación formal de cada componente.
+
+La integración con sistemas legacy de aviónica se logra mediante adaptadores estandarizados que mantienen compatibilidad con interfaces ARINC-429 y AFDX existentes.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Diagrama de la arquitectura propuesta del framework híbrido de IA para aviónica y telecomunicaciones.}
+\label{fig:arquitectura_propuesta}
+\end{figure}
+
+\subsection{Módulo de Percepción y Fusión de Datos}
+
+Uno de los desafíos persistentes que surge al operar en entornos reales radica en la heterogeneidad y el ruido de las fuentes de información. Rahman et al. demuestran en su trabajo reciente cómo modelos de machine learning aplicados a datos ADS-B logran detección de anomalías en tiempo real con alta sensibilidad, incluso ante interferencias intencionadas o fallos de sensores \cite{Rahman2025_ML_Anomaly}.
+
+Nuestro módulo de percepción emplea una combinación de redes convolucionales para procesamiento espacial de radar y ADS-B, junto con transformers temporales para capturar dependencias secuenciales en flujos de telecomunicaciones. La fusión se realiza a nivel de características mediante un mecanismo de atención cruzada que pondera dinámicamente la confiabilidad de cada fuente según su integridad estimada.
+
+Esta aproximación tiende a superar métodos tradicionales de fusión por Kalman en escenarios con alta incertidumbre. No obstante, cabe matizar que el costo computacional exige optimizaciones específicas para ejecución en hardware aeronáutico certificado.
+
+\subsection{Motor de Decisión Basado en RL y Reglas}
+
+Particularmente llamativo es el hecho de que los sistemas de toma de decisiones puramente basados en aprendizaje profundo enfrentan dificultades serias de certificación en aviación. Salvador y colaboradores analizan estos desafíos en profundidad dentro del contexto de vehículos eVTOL, destacando la necesidad de enfoques híbridos que preserven trazabilidad y predictibilidad \cite{Salvador2023_eVTOL_ML}.
+
+El motor propuesto combina un agente de reinforcement learning para exploración de estrategias óptimas con un motor de reglas deterministas que actúa como barrera de seguridad. La función de recompensa que guía el entrenamiento del agente se define como:
+
+\begin{equation}
+R(s,a) = w_1 \cdot S_{safety}(s,a) + w_2 \cdot E_{efficiency}(s,a) - w_3 \cdot P_{risk}(s,a) - w_4 \cdot L_{latency}(a),
+\label{eq:recompensa_rl}
+\end{equation}
+
+donde $S_{safety}$ representa el margen de seguridad, $E_{efficiency}$ mide el desempeño operativo y los términos de penalización aseguran cumplimiento de restricciones críticas. Los pesos se ajustan dinámicamente según el nivel de integridad requerido en cada fase del vuelo.
+
+Esta hibridación permite que el sistema ejecute acciones autónomas en condiciones nominales mientras delega o solicita confirmación humana ante estados de alto riesgo. Lejos de ser una solución perfecta, el diseño reconoce que la supervisión humana sigue siendo irremplazable en ciertos escenarios de extrema incertidumbre.
+
+En conjunto, la arquitectura propuesta equilibra capacidades avanzadas de IA con los requisitos estrictos de seguridad y certificación propios de la aviación. Las siguientes secciones detallan la implementación, validación y resultados obtenidos con esta estructura.

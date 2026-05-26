@@ -1,0 +1,23 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, gráfico de líneas y áreas mostrando evolución temporal de adopción de IA en aviónica desde 2000 hasta 2026, múltiples series comparativas (sistemas rule-based, machine learning, deep learning, IA híbrida), ejes con años y porcentaje de adopción o publicaciones, marcadores discretos, estilo limpio profesional IEEE, líneas precisas"
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, diagrama de taxonomía jerárquica de aplicaciones de IA en aviónica, ramas principales para Control de Vuelo, Navegación, Telecomunicaciones Aeronáuticas y Certificación, subnodos con ejemplos técnicos, flechas de relación limpias, estilo profesional IEEE minimalista, diseño claro y estructurado"
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, diagrama de bloques de arquitectura del framework híbrido de IA para aviónica, módulos principales (Percepción y Fusión, Motor de Decisión RL-Reglas, Interfaz Humana), flechas de flujo de datos bidireccionales, capas jerárquicas claras, estilo limpio profesional IEEE, diseño técnico preciso con bloques rectangulares y conexiones"
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, diagrama de flujo de la metodología completo mostrando bloques secuenciales (Entorno de Simulación ADS-B, Pre-entrenamiento Supervisado, Entrenamiento RL, Validación y Evaluación), flechas direccionales precisas, ramificaciones para fases paralelas, estilo limpio profesional IEEE, diseño técnico claro y jerárquico"
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, gráfico de curvas múltiples mostrando precisión versus latencia para diferentes sistemas (framework propuesto, rule-based, ML supervisado), varias densidades de tráfico representadas, ejes claros, marcadores discretos, líneas precisas, estilo limpio profesional IEEE"
+    },
+    "tabla5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, tabla de benchmarking de seguridad profesional con columnas para Sistema, Precisión, Tasa FN, Cumplimiento DAL y Robustez, filas comparativas claras incluyendo framework propuesto, bordes limpios IEEE, espaciado equilibrado, estilo académico minimalista"
+    },
+    "fig7.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, infografía resumen de conclusiones con bloques conectados que muestran contribuciones principales, mejoras cuantitativas y líneas futuras de investigación, flechas direccionales limpias, iconos técnicos minimalistas para IA, seguridad y certificación, estilo académico IEEE claro y equilibrado"
+    }
+}

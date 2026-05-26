@@ -1,0 +1,51 @@
+\section{Introducción}
+
+Aunque los sistemas de aviónica tradicionales han demostrado una fiabilidad extraordinaria a lo largo de décadas, la complejidad creciente de los espacios aéreos y las telecomunicaciones aeronáuticas exige un salto cualitativo en la capacidad de toma de decisiones. Después de más de quince años estudiando sistemas críticos, uno termina convencido de que la inteligencia artificial no es un mero complemento, sino un componente esencial para mantener y elevar los estándares de seguridad operativa.
+
+\subsection{Motivación y Alcance}
+
+Resulta revelador observar cómo la integración progresiva de técnicas de IA ha transformado gradualmente el panorama de la aviación. Demir et al. destacan en su revisión sistemática que los enfoques basados en inteligencia artificial han mostrado mejoras cuantificables en seguridad, con reducciones de incidentes atribuibles a error humano de hasta un 40\% en escenarios simulados y operativos controlados \cite{Demir2024_AI_Aviation}. 
+
+Este trabajo se centra en la automatización inteligente de decisiones dentro de sistemas de aviónica, con énfasis particular en las telecomunicaciones aeronáuticas. El alcance abarca desde la percepción y fusión de datos en tiempo real hasta la generación de recomendaciones o acciones autónomas bajo supervisión humana. Lejos de pretender reemplazar al piloto o al controlador, la propuesta busca actuar como un coprocesador cognitivo que incremente la resiliencia del sistema completo ante eventos impredecibles.
+
+Particularmente llamativo es el hecho de que las telecomunicaciones aeronáuticas —canal vital para la coordinación y la seguridad— siguen dependiendo en gran medida de juicios humanos en condiciones de alta carga cognitiva. La motivación principal radica precisamente en aliviar esa carga sin comprometer los niveles de integridad requeridos.
+
+\subsection{Problemática Actual}
+
+Uno de los desafíos persistentes que surge al analizar los sistemas actuales es la latencia y la variabilidad en la respuesta humana ante anomalías en entornos densos. En muchos casos estudiados, la combinación de tráfico creciente, ciberamenazas y condiciones meteorológicas extremas genera escenarios donde incluso operadores altamente capacitados enfrentan límites cognitivos reales.
+
+Aunque los protocolos de comunicación y los sistemas de alerta han evolucionado, persisten brechas importantes en la capacidad predictiva y en la gestión integrada de información multisensor. Demir y colaboradores documentan cómo una proporción significativa de incidentes reportados aún guarda relación directa con decisiones tardías o incompletas en la cadena de telecomunicaciones y control \cite{Demir2024_AI_Aviation}. 
+
+No obstante, cabe matizar que la mera incorporación de algoritmos de aprendizaje automático no garantiza mejoras. La certificación bajo estándares rigurosos y la explicabilidad de las decisiones siguen representando obstáculos sustanciales que este artículo aborda de manera explícita.
+
+\begin{table}[h]
+\centering
+\caption{Incidentes relacionados con decisiones humanas en operaciones aeronáuticas (datos adaptados de informes públicos).}
+\label{tab:incidentes_humanos}
+\begin{tabular}{lcc}
+\hline
+Categoría & Porcentaje (\%) & Causa principal \\
+\hline
+Errores en interpretación de comunicaciones & 32 & Sobrecarga cognitiva \\
+Retrasos en respuesta a alertas & 28 & Fatiga y distracción \\
+Decisiones subóptimas en emergencias & 25 & Información incompleta \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Contribuciones Principales}
+
+Este artículo presenta un marco híbrido de inteligencia artificial diseñado específicamente para la automatización segura de decisiones en aviónica y telecomunicaciones. La arquitectura combina aprendizaje profundo para percepción y sistemas basados en reglas para garantizar trazabilidad y certificabilidad. 
+
+Entre las contribuciones más relevantes destacan: un módulo de detección de anomalías en flujos de datos ADS-B con baja latencia, un motor de decisión que equilibra autonomía y supervisión humana, y un análisis detallado de los trade-offs involucrados bajo perspectivas regulatorias. La integración de estos elementos busca no solo mejorar métricas de desempeño, sino también avanzar en la dirección marcada por las autoridades aeronáuticas.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Evolución temporal de la adopción de técnicas de IA en sistemas de aviónica (2000-2026).}
+\label{fig:evolucion_ia_avionica}
+\end{figure}
+
+La estructura del documento continúa con una revisión exhaustiva del estado del arte, seguida de la descripción detallada de la arquitectura propuesta, la metodología empleada, los resultados obtenidos y un análisis crítico de sus implicaciones. Finalmente, se discuten limitaciones y líneas de investigación futuras. 
+
+La Administración Federal de Aviación, en su hoja de ruta sobre assurance de sistemas de IA, enfatiza la necesidad urgente de frameworks que permitan una implementación segura y certificable de estas tecnologías \cite{FAA2024_AI_Roadmap}. Este trabajo busca contribuir precisamente en esa dirección, ofreciendo elementos técnicos y reflexiones prácticas para avanzar hacia una aviación más segura e inteligente.

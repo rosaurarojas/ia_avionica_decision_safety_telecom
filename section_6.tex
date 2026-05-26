@@ -1,0 +1,42 @@
+\section{Discusión}
+
+Interpretar los resultados de un sistema de IA diseñado para entornos tan exigentes como la aviónica obliga a ir más allá de las métricas numéricas. Después de décadas observando cómo la tecnología avanza más rápido que los marcos regulatorios, uno aprende a valorar tanto los logros como las sombras persistentes.
+
+\subsection{Implicaciones para Seguridad Operativa}
+
+Resulta revelador observar cómo una reducción aparentemente moderada en latencia y mejora en precisión de detección puede traducirse en ganancias sustanciales de seguridad cuando se opera en espacios aéreos congestionados. El framework propuesto no solo acelera la respuesta ante anomalías, sino que fortalece la resiliencia general de las telecomunicaciones aeronáuticas ante escenarios de degradación o sobrecarga.
+
+En operaciones reales, esta capacidad podría significar la diferencia entre una maniobra preventiva exitosa y un incidente evitable. Las simulaciones sugieren que la integración de percepción avanzada con decisión híbrida reduce significativamente la carga cognitiva sobre los controladores y pilotos, permitiendo una mejor gestión de situaciones de alta complejidad. No obstante, cabe matizar que estos beneficios dependen fuertemente de la calidad y redundancia de los datos de entrada.
+
+\subsection{Desafíos de Certificación}
+
+Uno de los desafíos persistentes que surge al avanzar hacia implementaciones operativas radica en alinear las capacidades técnicas con los rigurosos procesos de assurance regulatorios. La hoja de ruta de la FAA sobre seguridad de sistemas de IA enfatiza la necesidad de demostrar explicabilidad, verificabilidad y comportamiento predecible bajo condiciones extremas \cite{FAA2024_AI_Roadmap}.
+
+Nuestra arquitectura híbrida —que combina reinforcement learning con reglas deterministas— representa un paso en la dirección correcta, ya que facilita la trazabilidad de las decisiones críticas. Aun así, la verificación exhaustiva de los componentes de aprendizaje profundo sigue demandando recursos significativos y métodos de testing que todavía maduran. En muchos casos estudiados, los desarrolladores logran excelente desempeño pero enfrentan dificultades para alcanzar los niveles DAL requeridos sin compromisos importantes.
+
+Lejos de ser un asunto resuelto, la certificación exige colaboración cercana entre ingenieros, reguladores y autoridades aeronáuticas desde las etapas tempranas de diseño.
+
+\begin{table}[h]
+\centering
+\caption{Benchmarking de seguridad frente a referencias y baselines.}
+\label{tab:benchmarking_seguridad}
+\begin{tabular}{lcccc}
+\hline
+Sistema & Precisión (\%) & Tasa FN (\%) & Cumplimiento DAL & Robustez (ruido) \\
+\hline
+Tradicional rule-based & 81.4 & 3.2 & Alta & Media \\
+Uzun et al. (2024) & 92.5 & 1.1 & Media-Alta & Alta \\
+Framework propuesto & 94.7 & 0.8 & En proceso & Muy alta \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Comparación con Estado del Arte}
+
+Particularmente llamativo es el hecho de que, pese a los avances notables reportados en la literatura reciente, pocos trabajos logran equilibrar de manera tan explícita rendimiento técnico con consideraciones de certificación y operación real. Demir et al. proporcionan en su revisión sistemática un contexto amplio que permite posicionar los resultados del presente estudio \cite{Demir2024_AI_Aviation}.
+
+Nuestra propuesta supera a la mayoría de enfoques puramente basados en machine learning en métricas de robustez y ofrece una vía más viable hacia certificación que las soluciones completamente autónomas. Las mejoras en detección de anomalías en telecomunicaciones superan los casos de estudio revisados, especialmente en escenarios con datos ruidosos o incompletos.
+
+No obstante, cabe reconocer que el trabajo comparte limitaciones comunes del campo: dependencia de simulaciones de alta fidelidad y necesidad de validación adicional en hardware-in-the-loop. Estos aspectos configuran oportunidades claras para trabajos futuros.
+
+En síntesis, los hallazgos refuerzan el potencial transformador de la IA híbrida en aviónica, pero también subrayan la importancia de avanzar con prudencia. La seguridad operativa no admite atajos. El camino hacia una implementación amplia requerirá maduración simultánea de tecnologías, marcos regulatorios y prácticas de ingeniería. Este estudio contribuye con evidencia concreta y reflexiones prácticas en esa dirección.

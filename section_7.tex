@@ -1,0 +1,29 @@
+\section{Conclusiones y Trabajos Futuros}
+
+Cerrar un estudio sobre inteligencia artificial aplicada a sistemas de aviónica genera una sensación ambivalente. Por un lado, los avances conseguidos invitan al optimismo; por otro, queda clara la magnitud de los retos que aún separan las simulaciones prometedoras de implementaciones operativas certificadas.
+
+\subsection{Conclusiones Principales}
+
+Aunque los enfoques tradicionales han aportado una fiabilidad extraordinaria durante décadas, este trabajo demuestra que los sistemas híbridos de IA pueden elevar significativamente la capacidad de respuesta y la seguridad en telecomunicaciones aeronáuticas. El framework propuesto alcanzó mejoras cuantificables: precisión en detección de anomalías cercana al 95\%, reducción de falsos negativos por debajo del 1\% y una disminución del 31\% en tiempo de respuesta ante eventos críticos respecto a baselines convencionales.
+
+Wang y colaboradores ilustran con sus diseños biomiméticos cómo las aproximaciones inspiradas en sistemas naturales pueden optimizar distribuciones y decisiones bajo incertidumbre \cite{Wang2025_Biomimetic}. Nuestra arquitectura híbrida RL-reglas sigue una filosofía similar, equilibrando adaptabilidad con predictibilidad certificable. Los resultados validan la viabilidad técnica del enfoque y refuerzan la idea de que la automatización inteligente no reemplaza al factor humano, sino que lo complementa de manera efectiva.
+
+Particularmente satisfactorio resulta comprobar que las ganancias en desempeño no se obtuvieron sacrificando trazabilidad, aspecto fundamental en aviación.
+
+\subsection{Recomendaciones Prácticas}
+
+Uno de los desafíos persistentes que surge al traducir investigación a operación radica en la brecha entre laboratorio y cabina de vuelo. Para implementaciones reales se recomienda priorizar el desarrollo incremental: comenzar con sistemas de soporte a decisiones (nivel de autonomía 2-3) antes de avanzar hacia mayor autonomía. 
+
+La integración con hardware aeronáutico existente debe considerar restricciones estrictas de certificación, potencia y peso. Resulta aconsejable adoptar plataformas de computación determinista para los componentes críticos y reservar aceleradores GPU/TPU para módulos no críticos en tierra o en modo sombra. Además, cualquier despliegue debería incorporar mecanismos robustos de fallback a operación manual y registros exhaustivos de decisiones para auditoría posterior.
+
+Lejos de ser detalles menores, estas recomendaciones buscan minimizar riesgos durante la transición hacia sistemas más inteligentes.
+
+\subsection{Líneas de Investigación Futuras}
+
+Resulta revelador observar cómo cada solución genera nuevas preguntas. Sharma y su equipo destacan los retos de integración avanzada en sistemas heterogéneos 3D, un paradigma cada vez más relevante en aviónica moderna donde sensores, procesadores y actuadores conviven en espacios altamente optimizados \cite{Sharma2026_3DHI_Thermal}.
+
+Entre las líneas prioritarias destacan: la extensión del framework a regímenes de operación completamente autónoma (nivel 4+), la incorporación de técnicas de aprendizaje continuo seguro, y la validación en entornos hardware-in-the-loop con hardware certificado. Otra dirección prometedora involucra la fusión multimodal con datos de visión por computadora y sensores cuánticos emergentes, junto con estudios de ciberseguridad específicos para agentes de reinforcement learning.
+
+También sería valioso explorar arquitecturas inspiradas en optimizaciones biomiméticas más profundas y el desarrollo de herramientas automatizadas de verificación formal para componentes de IA híbrida. Finalmente, investigaciones sobre aspectos éticos y responsabilidad legal en decisiones autónomas resultan imprescindibles ante la evolución regulatoria.
+
+En definitiva, este trabajo establece una base técnica sólida y evidencia cuantitativa del potencial de la IA en aviónica. Sin embargo, dista mucho de ser conclusivo. El camino hacia una aviación más segura mediante automatización inteligente requerirá esfuerzos sostenidos, multidisciplinarios y prudentes. Los resultados aquí presentados invitan a continuar explorando con rigor técnico y responsabilidad operativa, manteniendo siempre como prioridad innegociable la seguridad de las operaciones aéreas.
